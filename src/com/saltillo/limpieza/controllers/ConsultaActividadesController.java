@@ -39,8 +39,35 @@ public class ConsultaActividadesController implements IObserver<ActividadEventDT
         this.view.setBuscarListener(this::onBuscarSolicitado);
         this.view.setLimpiarListener(this::onLimpiarSolicitado);
 
-        // 4. Búsqueda inicial para cargar el histórico
+        // 4. Refrescar catálogos y resultados cada vez que la vista se muestre en pantalla
+        this.view.addAncestorListener(new javax.swing.event.AncestorListener() {
+            @Override
+            public void ancestorAdded(javax.swing.event.AncestorEvent event) {
+                refrescarCatalogos();
+                ejecutarBusqueda();
+            }
+
+            @Override
+            public void ancestorRemoved(javax.swing.event.AncestorEvent event) {
+            }
+
+            @Override
+            public void ancestorMoved(javax.swing.event.AncestorEvent event) {
+            }
+        });
+
+        // 5. Búsqueda inicial para cargar el histórico
         ejecutarBusqueda();
+    }
+
+    /**
+     * Refresca la lista de cuadrillas disponibles en el filtro de la vista.
+     */
+    public void refrescarCatalogos() {
+        try {
+            this.view.poblarCuadrillas(this.repository.obtenerNombresCuadrillas());
+        } catch (Exception ignored) {
+        }
     }
 
     /**

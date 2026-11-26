@@ -328,11 +328,20 @@ public class ConsultaActividadesView extends JPanel {
     // =========================================================================
 
     public void poblarCuadrillas(List<String> nombresCuadrillas) {
+        String seleccionActual = (String) cmbCuadrilla.getSelectedItem();
         cmbCuadrilla.removeAllItems();
         cmbCuadrilla.addItem("Todas las cuadrillas");
         if (nombresCuadrillas != null) {
             for (String n : nombresCuadrillas) {
                 cmbCuadrilla.addItem(n);
+            }
+        }
+        if (seleccionActual != null) {
+            for (int i = 0; i < cmbCuadrilla.getItemCount(); i++) {
+                if (seleccionActual.equals(cmbCuadrilla.getItemAt(i))) {
+                    cmbCuadrilla.setSelectedIndex(i);
+                    break;
+                }
             }
         }
     }
